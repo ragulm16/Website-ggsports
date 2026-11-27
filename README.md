@@ -29,8 +29,8 @@ The reference-matched homepage shows sample content when Supabase is not connect
 | Variable | Where it is used | Description |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Browser and server | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser and server | Supabase publishable/anon key; database RLS limits it to published content |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server only | Privileged key for admin checks, content mutations, uploads and availability holds. Never prefix this with `NEXT_PUBLIC_`. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser and server | Supabase publishable key; database RLS limits it to published content. The legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` name is also accepted. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only | Supabase secret/service role key for admin checks, content mutations, uploads and availability holds. Never prefix this with `NEXT_PUBLIC_`. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Browser | WhatsApp number in international format, digits only, e.g. `919876543210` |
 | `NEXT_PUBLIC_SITE_URL` | Deployment configuration | Canonical app URL, e.g. `https://your-site.vercel.app` |
 
