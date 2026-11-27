@@ -1,0 +1,20 @@
+import { notFound } from "next/navigation";
+import { SiteFooter, SiteHeader } from "@/components/site-shell";
+
+const pages = {
+  faq: { label: "HELP & SUPPORT", title: "Frequently asked questions.", sections: [["How do I register for an event?", "Open the event card, choose your preferred date and time, and send the enquiry through WhatsApp. The GGSPORTS team will confirm your registration."], ["How do I book a ground?", "Choose a ground, enter your details and preferred slot, then continue to WhatsApp. A short availability hold prevents another request from taking the same slot while you contact the team."], ["How do I join a coaching batch?", "Choose a batch and send your preferred date and time through WhatsApp. Our coaches will help you find the right level and schedule."], ["Can I pay online?", "Online payments are not currently supported. The team will confirm arrangements with you directly."], ["How can I ask about a product?", "Choose a product and send an enquiry through WhatsApp. The team can confirm availability, sizes and delivery details."]] },
+  terms: { label: "SUPPORT", title: "Terms & Conditions.", sections: [["Enquiries and registrations", "Submitting an enquiry through this website sends your selected service, preferred date and time, and contact details to GGSPORTS on WhatsApp. An enquiry is not a confirmed event registration, coaching place or ground booking."], ["Ground availability", "A ground time request creates a temporary 15-minute availability hold. The hold expires after 15 minutes; a booking is confirmed only when the GGSPORTS team confirms it through WhatsApp. Please wait for direct confirmation before travelling to a venue."], ["Prices and schedules", "Prices, coaching schedules, event details and facilities are shown as provided by GGSPORTS and may change. The team will confirm current details before a booking is final."], ["Payments and cancellations", "This website does not process payments. Any payment, cancellation or rescheduling arrangements are confirmed directly with GGSPORTS."], ["Contact", "For help with an enquiry, contact GGSPORTS at info@gbsports.in or through the configured WhatsApp number."]] },
+  privacy: { label: "SUPPORT", title: "Privacy Policy.", sections: [["Information you provide", "When you use an enquiry form, your name, phone number, selected service, preferred date and time are included in a message addressed to GGSPORTS on WhatsApp. The site does not store those contact details in its content database."], ["Ground availability holds", "To prevent duplicate time requests, the booking system temporarily stores the selected ground and requested date and time. Holds expire after 15 minutes."], ["WhatsApp", "When you continue to WhatsApp, your browser opens WhatsApp and shares the message with the configured GGSPORTS number. WhatsApp handles that conversation under its own privacy terms."], ["Site administration", "Published events, classes, schedules, grounds and products are stored in GGSPORTS’s Supabase database. Images are stored in its public media bucket. Admin access is limited to accounts granted by the site owner."], ["Questions", "For privacy questions, contact info@gbsports.in."]] },
+} as const;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return { title: pages[slug as keyof typeof pages] ? `${pages[slug as keyof typeof pages].title} | GGSPORTS` : "GGSPORTS" };
+}
+
+export default async function PolicyPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const page = pages[slug as keyof typeof pages];
+  if (!page) notFound();
+  return <><SiteHeader/><main className="inner-page min-h-screen"><section className="page-hero policy-hero"><div className="page-hero-text wrap"><span className="eyebrow">{page.label}</span><h1>{page.title}</h1><p>Gada Grime Sports · Vellore, Tamil Nadu</p></div></section><section className="policy-content wrap">{page.sections.map(([heading,body])=><article key={heading}><h2>{heading}</h2><p>{body}</p></article>)}</section></main><SiteFooter/></>;
+}
